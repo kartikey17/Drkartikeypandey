@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed-dim": "#e9c349",
+                    "surface-container-high": "#282a2b",
+                    "primary-fixed-dim": "#b9c7e4",
+                    "outline": "#8f9097",
+                    "on-error-container": "#ffdad6",
+                    "surface-container": "#1e2020",
+                    "secondary-container": "#af8d11",
+                    "surface-tint": "#b9c7e4",
+                    "surface-bright": "#37393a",
+                    "on-tertiary-fixed-variant": "#374767",
+                    "on-surface": "#e2e2e2",
+                    "tertiary-fixed": "#d8e2ff",
+                    "on-tertiary": "#20304f",
+                    "tertiary-container": "#061836",
+                    "on-surface-variant": "#c5c6cd",
+                    "surface-container-lowest": "#0c0f0f",
+                    "inverse-surface": "#e2e2e2",
+                    "inverse-primary": "#515f78",
+                    "tertiary-fixed-dim": "#b6c6ed",
+                    "surface-variant": "#333535",
+                    "primary": "#b9c7e4",
+                    "secondary-fixed": "#ffe088",
+                    "on-secondary-fixed": "#241a00",
+                    "tertiary": "#b6c6ed",
+                    "on-secondary-fixed-variant": "#574500",
+                    "on-primary-fixed-variant": "#39475f",
+                    "primary-container": "#0a192f",
+                    "background": "#121414",
+                    "on-error": "#690005",
+                    "on-tertiary-container": "#7282a5",
+                    "inverse-on-surface": "#2f3131",
+                    "on-secondary": "#3c2f00",
+                    "error": "#ffb4ab",
+                    "outline-variant": "#44474d",
+                    "surface": "#121414",
+                    "secondary": "#e9c349",
+                    "on-secondary-container": "#342800",
+                    "surface-container-low": "#1a1c1c",
+                    "on-background": "#e2e2e2",
+                    "surface-dim": "#121414",
+                    "on-primary-container": "#74829d",
+                    "surface-container-highest": "#333535",
+                    "on-primary": "#233148",
+                    "error-container": "#93000a",
+                    "on-tertiary-fixed": "#091b39",
+                    "on-primary-fixed": "#0d1c32",
+                    "primary-fixed": "#d6e3ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "section-gap-desktop": "120px",
+                    "gutter": "24px",
+                    "base": "8px",
+                    "container-max-width": "1200px",
+                    "margin-mobile": "20px",
+                    "section-gap-mobile": "64px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Playfair Display"],
+                    "display-lg": ["Playfair Display"],
+                    "headline-lg": ["Playfair Display"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Playfair Display"],
+                    "label-md": ["Montserrat"],
+                    "headline-sm": ["Playfair Display"],
+                    "label-sm": ["Montserrat"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                    "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["48px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "headline-sm": ["24px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "label-sm": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(10, 25, 47, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(233, 195, 73, 0.2);
+        }
+        .gold-aura {
+            box-shadow: 0 0 40px -10px rgba(233, 195, 73, 0.15);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background selection:bg-secondary/30 selection:text-secondary">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-secondary/30 shadow-lg">
+<div class="flex justify-between items-center h-20 px-margin-mobile md:px-gutter max-w-container-max-width mx-auto">
+<div class="flex items-center gap-4">
+<img alt="Dr. Kartikey Pandey Logo" class="h-10 w-10 object-contain" src="https://lh3.googleusercontent.com/aida/ADBb0ujkix8Rgn1Ypx-OLX_LE_0NcHauDnYxOFvZ_3lo2BsvJlXJLBGHftnOJywgLlzdqnxa_lHtT8HkF_ZjgPsZsbHR3BAuU1327V8OJp01sLUKpOLAzMhN4_SHUItBrTaaoYVe2OMIaVnk7xc80Kdv9Tp18-bM8p6nKaFn5aEOJXrkdyoz4pd7e5Gua4sgr2w7pubMjtv2GAUvYNbPPi5H1LgUli87ZbNa2_gMCcaGFdcK8pH15RKD6jTo_Ds"/>
+<span class="font-headline-sm text-headline-sm font-bold text-secondary">Dr. Kartikey Pandey</span>
+</div>
+<div class="hidden md:flex items-center space-x-8">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Home</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors" href="#">About</a>
+<a class="font-label-md text-label-md text-secondary border-b-2 border-secondary pb-1" href="#">Services</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Cochlear Implant</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Academic</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Contact</a>
+</div>
+<button class="bg-secondary text-on-secondary px-6 py-2 rounded-lg font-label-md text-label-md font-bold hover:shadow-[0_0_15px_rgba(233,195,73,0.4)] transition-all">
+                Book Appointment
+            </button>
+</div>
+</nav>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative h-[60vh] flex items-center justify-center overflow-hidden bg-primary-container">
+<div class="absolute inset-0 opacity-20" data-alt="A professional medical environment featuring high-tech surgical equipment and a clean laboratory setting. The lighting is moody and cinematic, with deep blue and gold tones highlighting the precision of the tools. The overall atmosphere is one of expertise, safety, and high-end medical care, aligning with the brand's premium surgical aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA1QXyzPgI53zcOyJCoKKvna7B6fVyyPxuF9oFtE4F24yrnnCv9wubgMfi5p69rV__HOR62azwi8S8CysmclRZ_iTTy_vtBjw8jh1N_0mAX6hpM22VitZtxi5_gUzwfm1VaNGmoWYHbzOViRkwbtBN_bxhi_u76fvSQEenLNVcrJZdXK16b2OFpVZAgmMFJtwCqRddDnZxt1SITrTe8Xpuy7dNeX0YkNYDYTY0CA7-3G3E9oUUByVam8InbVPG_mn68IKvxgTAPCHE'); background-size: cover; background-position: center;"></div>
+<div class="absolute inset-0 bg-gradient-to-b from-primary-container/60 via-primary-container to-background"></div>
+<div class="relative z-10 text-center max-w-4xl px-margin-mobile">
+<h1 class="font-display-lg text-headline-lg-mobile md:text-display-lg text-on-surface mb-6">Advanced ENT &amp; Head-Neck Solutions</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Providing elite surgical precision and compassionate care through modern innovation and academic excellence.</p>
+</div>
+</section>
+<!-- Surgical Specialties Bento Grid -->
+<section class="py-section-gap-mobile md:py-section-gap-desktop max-w-container-max-width mx-auto px-margin-mobile md:px-gutter">
+<div class="mb-16 text-center">
+<span class="font-label-md text-label-md text-secondary uppercase tracking-widest mb-4 block">Excellence in Care</span>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Surgical Specialties</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Ear Surgery -->
+<div class="glass-card p-base md:p-8 rounded-xl gold-aura group hover:border-secondary transition-all duration-500">
+<span class="material-symbols-outlined text-secondary text-4xl mb-6 block" data-icon="hearing">hearing</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-4">Otology (Ear Surgery)</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Advanced micro-surgical treatments for chronic ear infections, hearing restoration, and complex ossicular reconstruction.</p>
+</div>
+<!-- Sinus -->
+<div class="glass-card p-base md:p-8 rounded-xl group hover:border-secondary transition-all duration-500">
+<span class="material-symbols-outlined text-secondary text-4xl mb-6 block" data-icon="air">air</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-4">Functional Sinus Surgery</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Minimally invasive FESS techniques to treat chronic sinusitis and nasal polyps with rapid recovery times.</p>
+</div>
+<!-- Thyroid -->
+<div class="glass-card p-base md:p-8 rounded-xl group hover:border-secondary transition-all duration-500 md:row-span-2 flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-secondary text-4xl mb-6 block" data-icon="vital_signs">vital_signs</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-4">Thyroid &amp; Parathyroid</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Expert management of thyroid nodules, cancers, and hyperparathyroidism using nerve-monitoring precision.</p>
+</div>
+<div class="mt-8 rounded-lg overflow-hidden border border-secondary/20">
+<img alt="Clinical Precision" class="w-full h-48 object-cover grayscale hover:grayscale-0 transition-all duration-700" data-alt="A close-up shot of surgical precision tools on a sterile tray, illuminated by a focused warm spotlight that creates a sense of luxury and clinical excellence. The background is a dark, soft-focus medical room, emphasizing the gold-toned metallic glint of the specialized ENT equipment. The mood is highly professional and serene." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCknTKTVQFfHu1vkw1eUysTMqQb0H-ajzw8Tfha3ZJK4RqMbKJtLZ1cPREIyfyKfJS7_jWLMETyZMDk0A5LNXPM1Cx0XBTyrzqoFnxrtWBEkp_IjNUW_gZbB7iKcr_149g1LiDkUnK6LvtraHC6NCwfKI2kLJKt_vSa7ChcUdrVxPKP8D4S7mU5kon62dVFYD9nm8BVmd9gbzYu57F0GuW9--2I0mSjRs0OvQ77fT-nOT1YWCPFOr8rFwrk20sfOS4KJHZVLcj7H4g"/>
+</div>
+</div>
+<!-- Vertigo -->
+<div class="glass-card p-base md:p-8 rounded-xl group hover:border-secondary transition-all duration-500">
+<span class="material-symbols-outlined text-secondary text-4xl mb-6 block" data-icon="balance">balance</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-4">Vertigo &amp; Balance</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Comprehensive diagnostics and treatment protocols for vestibular disorders and complex dizziness.</p>
+</div>
+<!-- Pediatric ENT -->
+<div class="glass-card p-base md:p-8 rounded-xl group hover:border-secondary transition-all duration-500">
+<span class="material-symbols-outlined text-secondary text-4xl mb-6 block" data-icon="child_care">child_care</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-4">Pediatric ENT</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Specialized child-friendly surgical care for tonsils, adenoids, and congenital airway issues.</p>
+</div>
+<!-- Sleep Apnea -->
+<div class="glass-card p-base md:p-8 rounded-xl group hover:border-secondary transition-all duration-500 md:col-span-2">
+<div class="flex flex-col md:flex-row gap-8 items-center">
+<div class="flex-1">
+<span class="material-symbols-outlined text-secondary text-4xl mb-6 block" data-icon="bedtime">bedtime</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-4">Sleep Apnea &amp; Snoring</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">State-of-the-art airway evaluations and surgical interventions to improve sleep quality and cardiovascular health.</p>
+</div>
+<div class="flex-1 w-full h-full min-h-[160px] bg-secondary-container/10 rounded-lg flex items-center justify-center border border-secondary/20">
+<span class="font-label-md text-label-md text-secondary-fixed">Innovation in Sleep Medicine</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Cochlear Implant Program -->
+<section class="py-section-gap-mobile md:py-section-gap-desktop bg-surface-container-lowest relative">
+<div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-secondary/5 via-transparent to-transparent"></div>
+<div class="max-w-container-max-width mx-auto px-margin-mobile md:px-gutter relative z-10">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+<div>
+<span class="font-label-md text-label-md text-secondary uppercase tracking-widest mb-4 block">Signature Program</span>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-6">Cochlear Implant Program</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-8">Restoring the gift of sound through one of the most advanced medical procedures available today. Our program provides a comprehensive end-to-end journey for patients with profound hearing loss.</p>
+<div class="space-y-6">
+<div class="flex gap-4">
+<div class="h-10 w-10 shrink-0 rounded-full bg-secondary/20 border border-secondary/40 flex items-center justify-center font-bold text-secondary">1</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface font-bold">Clinical Evaluation</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">In-depth audiological and radiological assessment to determine candidacy.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="h-10 w-10 shrink-0 rounded-full bg-secondary/20 border border-secondary/40 flex items-center justify-center font-bold text-secondary">2</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface font-bold">Surgical Procedure</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Precision implantation using microscopic and robotic-assisted techniques.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="h-10 w-10 shrink-0 rounded-full bg-secondary/20 border border-secondary/40 flex items-center justify-center font-bold text-secondary">3</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface font-bold">Mapping &amp; Therapy</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Long-term speech therapy and device programming for optimal results.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="relative group">
+<div class="absolute -inset-4 bg-secondary/10 blur-3xl opacity-30 group-hover:opacity-50 transition-opacity"></div>
+<img alt="Hearing Technology" class="rounded-xl border border-secondary/30 relative z-10 w-full shadow-2xl" data-alt="A high-resolution, futuristic medical visualization of an inner ear structure and a cochlear implant device. The image is rendered with a dark navy background and glowing golden and white pathways representing neural connections. The style is ultra-modern, echoing high-end surgical innovation with a clear, sharp aesthetic that suggests clarity and restored hearing." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvawGL-913pw9znbiO2K3XeJIfZpngM3xFRDj_yyF2GPBTkod_AGx2qi5SGApFJgjZ1Nytp0SwXBg6mVSbPmQ1MqyAgVghbBLOAWruCJ26zoRH5kaQo49mdOe8JLBWoUT-Sy00MFxAcssDOAroaIL-Il0FsDSke_XdjG_Qxx9t8SOl_gUiHL92Jdrvy73CVvhmM0cMCIKCfh-oF8Pgjoyii2lYvTLQH3Bkpy4LSzJGwDZPN9xd3aUSA9fH0ipn7VnlT1ZgqX93sj8"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Academic Portfolio -->
+<section class="py-section-gap-mobile md:py-section-gap-desktop max-w-container-max-width mx-auto px-margin-mobile md:px-gutter">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+<div class="max-w-2xl">
+<span class="font-label-md text-label-md text-secondary uppercase tracking-widest mb-4 block">Knowledge Leadership</span>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Academic &amp; Research Portfolio</h2>
+</div>
+<div class="bg-surface-container p-4 border-l-4 border-secondary rounded-r-lg">
+<p class="font-label-md text-label-md text-secondary font-bold">SOMS Satya Sai University</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Senior Faculty &amp; Clinical Researcher</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+<div class="space-y-8">
+<h3 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="menu_book">menu_book</span>
+                        Selected Publications
+                    </h3>
+<div class="space-y-6">
+<div class="p-6 glass-card rounded-lg border-l-2 border-secondary/50">
+<p class="text-secondary font-label-sm mb-2">Published 2023 • Otolaryngology Journal</p>
+<h4 class="font-body-lg text-on-surface font-semibold mb-2">Modern Trends in Endoscopic Sinus Surgery Outcomes</h4>
+<p class="text-on-surface-variant font-body-md italic">Comparative analysis of robotic vs. manual instrumentation in tertiary care centers.</p>
+</div>
+<div class="p-6 glass-card rounded-lg border-l-2 border-secondary/50">
+<p class="text-secondary font-label-sm mb-2">Published 2022 • Head &amp; Neck International</p>
+<h4 class="font-body-lg text-on-surface font-semibold mb-2">Thyroid Nodule Assessment: A New Diagnostic Algorithm</h4>
+<p class="text-on-surface-variant font-body-md italic">Refining ultrasound markers for early malignancy detection in clinical practice.</p>
+</div>
+</div>
+</div>
+<div class="space-y-8">
+<h3 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="school">school</span>
+                        Teaching Roles
+                    </h3>
+<div class="grid grid-cols-1 gap-4">
+<div class="flex items-center gap-4 p-4 rounded-lg bg-surface-container-high/50 border border-outline-variant">
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md text-on-surface">Post-Graduate Thesis Supervisor</span>
+</div>
+<div class="flex items-center gap-4 p-4 rounded-lg bg-surface-container-high/50 border border-outline-variant">
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md text-on-surface">Coordinator for Surgical Skills Workshops</span>
+</div>
+<div class="flex items-center gap-4 p-4 rounded-lg bg-surface-container-high/50 border border-outline-variant">
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md text-on-surface">Curriculum Committee Member, SOMS</span>
+</div>
+<div class="flex items-center gap-4 p-4 rounded-lg bg-surface-container-high/50 border border-outline-variant">
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md text-on-surface">External Examiner for Medical Universities</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Consultation & Map Section -->
+<section class="py-section-gap-mobile md:py-section-gap-desktop bg-surface-container-low">
+<div class="max-w-container-max-width mx-auto px-margin-mobile md:px-gutter">
+<div class="grid grid-cols-1 lg:grid-cols-5 gap-12">
+<div class="lg:col-span-2 space-y-8">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Request a Consultation</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Schedule your visit with Dr. Kartikey Pandey. Our team will contact you within 24 hours to confirm your appointment time at our primary clinic in Madhya Pradesh.</p>
+<form class="space-y-4">
+<input class="w-full bg-surface-container border-b border-secondary/40 focus:border-secondary focus:ring-0 text-on-surface placeholder:text-on-surface-variant py-3 px-0 transition-colors" placeholder="Full Name" type="text"/>
+<input class="w-full bg-surface-container border-b border-secondary/40 focus:border-secondary focus:ring-0 text-on-surface placeholder:text-on-surface-variant py-3 px-0 transition-colors" placeholder="Email Address" type="email"/>
+<select class="w-full bg-surface-container border-b border-secondary/40 focus:border-secondary focus:ring-0 text-on-surface py-3 px-0 transition-colors">
+<option>Select Specialty</option>
+<option>Ear Surgery</option>
+<option>Cochlear Implant</option>
+<option>Thyroid / Neck</option>
+<option>Other Consultation</option>
+</select>
+<button class="w-full py-4 bg-secondary text-on-secondary font-label-md text-label-md font-bold hover:bg-secondary-fixed transition-colors mt-4" type="submit">Submit Request</button>
+</form>
+</div>
+<div class="lg:col-span-3">
+<div class="h-full min-h-[400px] rounded-xl overflow-hidden border border-secondary/30 relative">
+<!-- Placeholder for Map -->
+<div class="absolute inset-0 bg-primary-container" data-location="Madhya Pradesh, India" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAxuy6rO717aPSSjzvdOg9OwxjRwkEp2oXfWk8OrqW6PS6WP_7gl0jEwgkMBwdiHTJJvIl6HwW7nefyPju-tn5p9ssM3y3fAumZkgAwsy_FIkRpHk-NWLett2itvtjv3pcfyftfCwsh1dC9LPOPfN37oP76hwqoHbCsurAnlAdlj44z3m1bjvDUTnWVGv_OhQSREI4uI1LP3oeU40byUrhxTO3tl1qnBLM0NkWbNoxboeNsNs_Q6IV9OfNYuG9hwi-HfrBwNWzvdNg'); background-size: cover; background-position: center;"></div>
+<div class="absolute inset-0 bg-primary-container/40"></div>
+<div class="absolute bottom-8 left-8 p-6 glass-card rounded-lg max-w-sm">
+<h4 class="font-headline-sm text-headline-sm text-secondary mb-2">Clinic Location</h4>
+<p class="text-on-surface font-body-md mb-4">Madhya Pradesh, India. Prime Medical District.</p>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-secondary" data-icon="location_on">location_on</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Get Directions on Google Maps</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant py-section-gap-mobile md:py-section-gap-desktop">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-gutter max-w-container-max-width mx-auto">
+<div class="md:col-span-2 space-y-6">
+<span class="font-headline-md text-headline-md text-secondary">Dr. Kartikey Pandey</span>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">Dedicated to excellence in ENT and Head-Neck Surgery. Serving patients with precision and advanced medical technology across Madhya Pradesh.</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">© 2024 Dr. Kartikey Pandey. ENT &amp; Head-Neck Surgeon. Madhya Pradesh, India.</p>
+</div>
+<div class="space-y-4">
+<h5 class="font-label-md text-label-md text-secondary font-bold">Patient Portal</h5>
+<ul class="space-y-2">
+<li><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary transition-opacity" href="#">Privacy Policy</a></li>
+<li><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary transition-opacity" href="#">Terms of Service</a></li>
+<li><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary transition-opacity" href="#">Emergency Care</a></li>
+<li><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary transition-opacity" href="#">Clinic Locations</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h5 class="font-label-md text-label-md text-secondary font-bold">Emergency</h5>
+<p class="font-body-md text-on-surface-variant">Available for urgent ENT consultations and trauma care.</p>
+<div class="flex items-center gap-2 text-secondary">
+<span class="material-symbols-outlined" data-icon="phone_in_talk">phone_in_talk</span>
+<span class="font-headline-sm text-headline-sm">+91-555-0123-456</span>
+</div>
+</div>
+</div>
+</footer>
+<!-- SideNavBar (Emergency Actions) -->
+<div class="fixed bottom-base right-base flex flex-col space-y-4 z-50">
+<a class="bg-surface-container-high text-secondary rounded-full p-4 border border-secondary/30 shadow-md hover:scale-110 active:scale-90 transition-all flex items-center justify-center" href="tel:+915550123456" title="Call Now">
+<span class="material-symbols-outlined" data-icon="call">call</span>
+</a>
+<a class="bg-secondary text-on-secondary rounded-full p-4 shadow-md hover:scale-110 active:scale-90 transition-all flex items-center justify-center" href="#" title="WhatsApp">
+<span class="material-symbols-outlined" data-icon="chat">chat</span>
+</a>
+</div>
+</body></html>
